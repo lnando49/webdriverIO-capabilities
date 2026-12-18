@@ -5,52 +5,44 @@ import Page from './page.js';
  * sub page containing specific selectors and methods for a specific page
  */
 class LoginPage extends Page {
-//     standardLogin = "standard_user"
-//    passwordStandard = "secret_sauce" 
-    // users = ["standard_user", "problem_user", "error_user", "visual_user"]
-      credentials = { 
-        users: ["standard_user", "visual_user", "problem_user", "error_user", "locked_out_user", "performance_glitch_user"],
-        password: "secret_sauce"
-      }
-    get errorMsg () {
-        return $('.error-message-container')
-    }
-    
-     get headerName () {
-        return $('.title')
-    }
 
-    /**
-     * define selectors using getter methods
-     */
-    get inputUsername () {
-        return $('#user-name');
-    }
 
-    get inputPassword () {
-        return $('#password');
-    }
+get inputUsername () {
+    return $('input[name="username"]')
+}
+get inputPassword () {
+    return $('input[name="password"]')
+}
+get loginButton () {
+    return $('[data-testid="login-submit"]')
+}
+get forgotPassword () {
+    return $('[data-testid="login-forgot-password-link"]')
+}
+get invalidCredentialsError () {
+    return $('[data-testid="login-error-text"]')
+}
+get headerAppLogo () {
+    return $('[data-testid="app-logo"]')
+}
+// dont forget this selector is for the forgot password page
+// no class, id, or data-testid, so we have to use the text matching selector
+get forgotPasswordHeading () {
+    return $('span=Forgot Password?')
+}
 
-    get btnSubmit () {
-        return $('#login-button');
-    }
 
-    /**
-     * a method to encapsule automation code to interact with the page
-     * e.g. to login using username and password
-     */
-    async login (username, password) {
-        await this.inputUsername.setValue(username);
-        await this.inputPassword.setValue(password);
-        await this.btnSubmit.click();
-    }
+async login(username, password) {
+    await this.inputUsername.setValue(username);
+    await this.inputPassword.setValue(password);
+    await this.loginButton.click();
 
-    /**
-     * overwrite specific options to adapt it to page object
-     */
-    open () {
-        return super.open('');
-    }
+
+}
+
+
+
+
 }
 
 export default new LoginPage();

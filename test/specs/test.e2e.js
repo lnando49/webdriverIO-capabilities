@@ -1,103 +1,67 @@
 import { browser, expect } from '@wdio/globals'
 import LoginPage from '../pageobjects/login.page.js'
-import SecurePage from '../pageobjects/secure.page.js'
-import Products from '../pageobjects/products.page.js'
 
-describe('My Login application', () => {
-    it('should login with standard', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[0], LoginPage.credentials.password)
-        await browser.saveScreenshot('./screenshots/fileName.png')
-        await expect(LoginPage.headerName).toHaveText('Products')
-    }) 
-    it('should login with visual_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[1], LoginPage.credentials.password)
-        await expect(LoginPage.headerName).toHaveText('Products')
-    })   
-    it('should login with problem_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[2], LoginPage.credentials.password)
-        await expect(LoginPage.headerName).toHaveText('Products')
-    })   
-    it('should login with error_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[3], LoginPage.credentials.password)
-        await expect(LoginPage.headerName).toHaveText('Products')
-    })    
-    // it('should login with locked_out_user', async () => {
-    //     await LoginPage.open()
-    //     await LoginPage.login(LoginPage.credentials.allUsers[4], LoginPage.credentials.password)
-    //     await expect(LoginPage.headerName).toHaveText('Products')
-    // }) 
-    it('should login with performance_glitch_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[5], LoginPage.credentials.password)
-        await expect(LoginPage.headerName).toHaveText('Products')
-    })
-    //     for (let i = 0; i < LoginPage.credentials.allUsers.length; i++) {
-    //        await LoginPage.open() 
+ // to run only this test file, run the following command in the terminal: npx wdio run ./wdio.conf.js --spec test.e2e.js
 
-    // //        await LoginPage.login(LoginPage.credentials.allUsers[i], LoginPage.credentials.password)
-    // //    await expect(browser).toHaveUrl(`https://www.saucedemo.com/inventory.html`)
-    // //    await expect(LoginPage.shoppingCart).toBeDisplayed()
-    // //    await expect(LoginPage.headerName).toHaveText('Products')
-    //     }
-        
-        // await Products.addToCart('backpack')
-        // await expect(Products.cartBadge).toHaveText('1')
-        it('should fail login with standard', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[0],'asd')
-        await expect(LoginPage.errorMsg).toBeDisplayed()
-    }) 
-    it('should fail login with visual_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[1],'asd')
-        await expect(LoginPage.errorMsg).toBeDisplayed()
-    })   
-    it('should fail login with problem_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[2],'asd')
-        await expect(LoginPage.errorMsg).toBeDisplayed()
-    })   
-    it('should fail login with error_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[3],'asd')
-        await expect(LoginPage.errorMsg).toBeDisplayed()
-    })    
-    it('should fail login with locked_out_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[4], LoginPage.credentials.password)
-        await expect(LoginPage.errorMsg).toBeDisplayed()
-    }) 
-    it('should fail login with performance_glitch_user', async () => {
-        await LoginPage.open()
-        await LoginPage.login(LoginPage.credentials.users[5],'asd')
-        await expect(LoginPage.errorMsg).toBeDisplayed()
-    })
-        
-    })
+describe('login page', () => {
 
-// describe('My Login application', () => {
-//     it('should login with valid credentials', async () => {
+    it('should show error message with invalid credentials', async () => {
+        await LoginPage.open()
+        await LoginPage.login('luis.mosqueda2737@stu.mtec.edu', 'WrongPassword!');
+        await expect(LoginPage.invalidCredentialsError).toBeDisplayed();
+
+    }); 
+
+    // i only did it for the username field, but just remember 
+    // you can do it for the password field as well by changing the selector to the password input field
+
+    it('should keep login button disabled when password is blank', async () => {
+        await LoginPage.open()
+        await LoginPage.inputUsername.setValue('luis.mosqueda2737@stu.mtec.edu')
+        await expect(LoginPage.loginButton).toBeDisabled();
+
+    }); 
+   
+
     
+// rememeber when running npm run wdio test fails
+    // to run only this test file, run the following command in the terminal: npx wdio run ./wdio.conf.js --spec test.e2e.js
 
 
-//         for (let i = 0; i < LoginPage.credentials.users.length; i++) {
+
+    it(' it should show error message with invalid email or unregistered email', async () => {
+    await LoginPage.open();
+    await LoginPage.login('notregisteredemail@stu.mtec.edu', '25674Mos!!!!');
+    await expect(LoginPage.invalidCredentialsError).toBeDisplayed();
+});
+
+// it will log you in using this uppercase email address, but it will not log you out 
+//reloadSession() is used to log you out after the test is done
+// remember 2 passed test logging you in with uppercase email and valid email
+    it('it should login with all uppercase email address', async () => {
+    await LoginPage.open();
+    await LoginPage.login('LUIS.MOSQUEDA2737@STU.MTEC.EDU', '25674Mos!!!!');
+    await expect(LoginPage.headerAppLogo).toBeDisplayed();
+    await browser.reloadSession();
+});
+
+   it('should login to casework with valid credentials', async () => {
+        await LoginPage.open()
+        await LoginPage.login('luis.mosqueda2737@stu.mtec.edu', '25674Mos!!!!');
+        await expect(LoginPage.headerAppLogo).toBeDisplayed();
+
+    }); 
+
+    it(' it should navigate to forgot password page when link is clicked', async () => {
+    await LoginPage.open();
+    await LoginPage.forgotPassword.click();
+    await expect(LoginPage.forgotPasswordHeading).toBeDisplayed();
+});
+
+
+
+
+    
+   
         
-//             await LoginPage.open();
-//             await LoginPage.login(LoginPage.credentials.users[i], LoginPage.credentials.password);
-//             await expect(browser).toHaveUrl(`https://www.saucedemo.com/inventory.html`)
-//             await expect(LoginPage.headerName).toBeDisplayed('Products')
-
-             
-            
-//         }
-       
-//     await Products.addToCart('backpack');   
-      
-//     await expect(Products.cartBadge).toHaveText('1')
-       
-//     })
-// })
+    });
