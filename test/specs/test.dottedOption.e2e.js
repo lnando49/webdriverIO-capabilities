@@ -8,7 +8,7 @@ import DottedOptionPage from '../pageobjects/dottedOption.page.js'
     it('should login and navigate to the Templates page', async () => {
         // test wouldnt pass on some files unless i added setWindowSize() webdriver io launches chrome un a smaller default window.
         await browser.setWindowSize(1440, 900);
-        await LoginPage.open();
+        await LoginPage.openCasework();
         await LoginPage.login('luis.mosqueda2737@stu.mtec.edu', '25674Mos!!!!');
 
         await DottedOptionPage.templatesLink.waitForDisplayed({ timeout: 120000 });

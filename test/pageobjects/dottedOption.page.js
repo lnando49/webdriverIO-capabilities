@@ -1,7 +1,7 @@
 import { $, $$ } from '@wdio/globals'
-import Page from './page.js';
+import CaseworkUrl from './caseworkUrl.js';
 
-class DottedOptionPage extends Page {
+class DottedOptionPage extends CaseworkUrl {
 
 get templatesLink () {
     return $('[data-testid=vert-nav-templates]')

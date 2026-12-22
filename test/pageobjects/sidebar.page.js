@@ -1,7 +1,7 @@
 import { $, $$ } from '@wdio/globals';
-import Page from './page.js';
+import CaseworkUrl from './caseworkUrl.js';
 
-class SidebarPage extends Page {
+class SidebarPage extends CaseworkUrl {
     get collapseSidebarBtn () {
         return $('[data-testid="vert-nav-collapse-button"]');
     }

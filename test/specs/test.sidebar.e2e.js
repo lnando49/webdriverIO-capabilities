@@ -7,7 +7,7 @@ import SidebarPage from '../pageobjects/sidebar.page.js';
 describe('Left Navigation Sidebar', () => {
     before(async () => {
         await browser.setWindowSize(1440, 900);
-        await LoginPage.open();
+        await LoginPage.openCasework();
         await LoginPage.login('luis.mosqueda2737@stu.mtec.edu', '25674Mos!!!!');
         await SidebarPage.collapseSidebarBtn.waitForDisplayed({ timeout: 300000 });
     });

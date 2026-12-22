@@ -6,7 +6,7 @@ import LoginPage from '../pageobjects/login.page.js'
 describe('login page', () => {
 
     it('should show error message with invalid credentials', async () => {
-        await LoginPage.open()
+        await LoginPage.openCasework()
         await LoginPage.login('luis.mosqueda2737@stu.mtec.edu', 'WrongPassword!');
         await expect(LoginPage.invalidCredentialsError).toBeDisplayed();
 
@@ -16,7 +16,7 @@ describe('login page', () => {
     // you can do it for the password field as well by changing the selector to the password input field
 
     it('should keep login button disabled when password is blank', async () => {
-        await LoginPage.open()
+        await LoginPage.openCasework()
         await LoginPage.inputUsername.setValue('luis.mosqueda2737@stu.mtec.edu')
         await expect(LoginPage.loginButton).toBeDisabled();
 
@@ -30,7 +30,7 @@ describe('login page', () => {
 
 
     it(' it should show error message with invalid email or unregistered email', async () => {
-    await LoginPage.open();
+    await LoginPage.openCasework();
     await LoginPage.login('notregisteredemail@stu.mtec.edu', '25674Mos!!!!');
     await expect(LoginPage.invalidCredentialsError).toBeDisplayed();
 });
@@ -39,21 +39,21 @@ describe('login page', () => {
 //reloadSession() is used to log you out after the test is done
 // remember 2 passed test logging you in with uppercase email and valid email
     it('it should login with all uppercase email address', async () => {
-    await LoginPage.open();
+    await LoginPage.openCasework();
     await LoginPage.login('LUIS.MOSQUEDA2737@STU.MTEC.EDU', '25674Mos!!!!');
     await expect(LoginPage.headerAppLogo).toBeDisplayed();
     await browser.reloadSession();
 });
 
    it('should login to casework with valid credentials', async () => {
-        await LoginPage.open()
+        await LoginPage.openCasework()
         await LoginPage.login('luis.mosqueda2737@stu.mtec.edu', '25674Mos!!!!');
         await expect(LoginPage.headerAppLogo).toBeDisplayed();
 
     }); 
 
     it(' it should navigate to forgot password page when link is clicked', async () => {
-    await LoginPage.open();
+    await LoginPage.openCasework();
     await LoginPage.forgotPassword.click();
     await expect(LoginPage.forgotPasswordHeading).toBeDisplayed();
 });

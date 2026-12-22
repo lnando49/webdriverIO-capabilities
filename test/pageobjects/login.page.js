@@ -1,10 +1,10 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
+import CaseworkUrl from './caseworkUrl.js';
 
 /**
  * sub page containing specific selectors and methods for a specific page
  */
-class LoginPage extends Page {
+class LoginPage extends CaseworkUrl {
 
 
 get inputUsername () {

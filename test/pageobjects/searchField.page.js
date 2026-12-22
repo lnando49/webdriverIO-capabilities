@@ -1,5 +1,5 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
+import CaseworkUrl from './caseworkUrl.js';
 
 
 class SearchFieldPage extends Page {
