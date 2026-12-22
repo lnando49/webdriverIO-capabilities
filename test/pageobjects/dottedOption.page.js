@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $, $$ } from '@wdio/globals'
 import Page from './page.js';
 
 class DottedOptionPage extends Page {
@@ -21,10 +21,10 @@ get editBtn () {
 get deleteBtn () {
     return $('[data-testid=custom-data-table-context-menu-item-Delete]')
 }
-// single $ sign will return the first element on templates page
+//  $$ sign will return the first element on templates page
 
 get firstRowName () {
-    return $('[role="gridcell"]');
+    return $$('[role="gridcell"]')[0];
 }
 
 get noBtn () {

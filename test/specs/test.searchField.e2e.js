@@ -14,27 +14,27 @@ describe('My Cases Search Field', () => {
         
     });
 
-    // 1. Verify search input is displayed with the right placeholder
+    // Verify search input is displayed with correct words
     it('should display the search input field', async () => {
         await expect(SearchFieldPage.searchField).toBeDisplayed();
         await expect(SearchFieldPage.searchField).toHaveAttribute('placeholder', 'Search Cases...');
     });
 
-    // 2. Verify searching an existing case filters down to that case
+    // Verify searching an existing case filters down to that case
     it('should filter cases when typing an existing case name', async () => {
         await SearchFieldPage.searchField.setValue('jsw');
         await expect(SearchFieldPage.caseByName('jsw')).toBeDisplayed();
         await expect(SearchFieldPage.caseByName('doesntExist')).not.toBeDisplayed();
     });
 
-    // 3. Verify clicking the clear (X) button resets the search box and brings all cases back
+    // Verify clicking the clear (X) button resets the search box and brings all cases back
     it('should clear the search input and restore all cases when X is clicked', async () => {
         await SearchFieldPage.clearSearchBtn.click();
         await expect(SearchFieldPage.searchField).toHaveValue('');
         await expect(SearchFieldPage.caseByName('jsw')).toBeDisplayed();
     });
 
-    // 4. Verify searching a non-existent case displays the empty state message and Create Case button
+    // Verify searching a non existing case so message displayes no cases and Create Case button
     it('should show "You have no cases." when no cases match the search', async () => {
         await SearchFieldPage.searchField.setValue('sdfsfsdf');
         await expect(SearchFieldPage.noCasesMessage).toBeDisplayed();
